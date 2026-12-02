@@ -585,12 +585,12 @@ SET VFIN-NOT-NEG = VFIN - Neg ;
 SET NOT-NP = VFIN-NOT-NEG OR ConNeg OR Inf OR Pcle OR Interj OR CS ;
  # The set NP-BOUNDARY is bigger. 
 
-LIST STRICT-TV = "gïehtjedh" ; # These takes accusative instead of illative.
+LIST STRICT-TV = "gïehtjedh" "lutnjedh" ; # These need an accusative.
 LIST INFV = "aatedh" "aavoedidh" "aelkedh" "pruvhkedh" "buektiehtidh" "bööredh" "daarpesjidh" "dasselidh" "hïnnedh" "luhpiedidh" "lyjhkedh" "pryövedh" "vuelkedh" ; # These are often followed by an infitive.
 LIST ILLV = "båetedh" "juhtedh" "mojjehtidh" "ringkedh" ;
 LIST COMV = "budtedh" "pruvredh" "gïehtelidh" "tjïskesidh" "soptsestidh" "vuejedh" "gåaradidh" "aelkedh" "aelkiestidh" ;
 LIST ESSV = "barkedh" "gåhtjodh" "sjïdtedh" "tjoevkedh" ;
-LIST COMN = "aajkoe" "barkoe" "gihtjedimmie" ;
+LIST COMN = "aajkoe" "barkoe" "gihtjedimmie" "ulmie" ;
 LIST INEN = "dotkeme" ;
 LIST OPRED-V = "nuhtjedh" "tuhtjedh" ; # "utnedh" ;
 
@@ -960,13 +960,13 @@ REMOVE:PlcSur Sem/Plc IF (0 Sem/Sur LINK 0 Acc OR Nom OR Attr LINK -1 Sem/Mal OR
 
 	#$ Ella Holm Bull saemesti mohte idtjin gieh jeatja dejstie lohkehtæjjijste.
 
-LIST SEL-PROP = "Noerhtelaanth" "Såevmie" ; 
+LIST SEL-PROP = "Noerhtelaanth" ; 
 
 #!! * **PropInsideProp** Selects Prop if capital letter inside clause
 SELECT:PropInside Prop IF (NEGATE *-1 BOS OR (":") BARRIER WORD - Num) ;
 
 
-SELECT:Prop SEL-PROP ;
+SELECT:Prop SEL-PROP (NOT 0 Err/Orth) ;
 SELECT:Prop Prop IF (0 ("Maahte") LINK 0 Adv + Err/Orth) ;
 
 REMOVE:Prop Sem/Plc IF (0 ("Ajloe")) ;	#kan Ajloe være Plc?
@@ -2380,6 +2380,10 @@ SELECT:Sg3WhenSgtoLeft V + Sg3 (-1 N + Sg + Nom);
 SELECT:InfIfInfv V + Inf IF (*-1 INFV OR AUX BARRIER V) ; 
 	#$ Manne båatam sagke buerebe datneste jieledh, Karijuse.
 
+SELECT:InfCoor V + Inf IF (-1 CC LINK -1C Inf) ; 
+	#$ Juktie saemien gïelide lutnjedh jïh gorredidh.
+
+
 SELECT:VFIN VFIN IF (0 INFV OR AUX LINK *1 Inf BARRIER NOT-ADV-PCLE) ; 
 	#$ Pryövoeh åeredh, vuertieminie edtja löödtjedh.
 	
@@ -2427,6 +2431,15 @@ SELECT:GenIfLeaNom Gen (1 REALCOPULAS LINK 0 Pl3 OR Sg3 LINK *1 N + Nom BARRIER 
 
 SELECT:AccIfSVOV (Acc Sg) IF (*-1C INFV BARRIER NOT-NPMOD)(1C V); # consider VFIN for INFV
 	## Jis sååjhtoe ålkoelaantesne gogka akth dienesjidh dellie barkosne tjuara aelkedh dam laanten gïelem soptsestidh.
+
+SELECT:AccIfTV Acc IF (*-1 STRICT-TV);
+	##  Statusem lutnjedh saemien gïelide, jïh daajroem saemien gïeli jïh kultuvren bïjre lutnjedh abpe seabradahkesne.
+	
+LIST V-NOT-HUMAN-ACC = "leerehtidh" ;	
+
+REMOVE:AccIfHum Acc IF (0 HUMAN-INDIVIDUAL LINK -1 V-NOT-HUMAN-ACC);
+	##  Statusem lutnjedh saemien gïelide, jïh daajroem saemien gïeli jïh kultuvren bïjre lutnjedh abpe seabradahkesne.
+
 
 SELECT:Ess Ess (0 N + Com LINK 1 OPRED-V) ; #(-1 Acc) ;
 	#$ Stoerejïevegem maehtebe vaeltedh jïh dam råafojne utnedh.
@@ -2906,6 +2919,7 @@ SELECT:LEXgiesedh ("giesedh") IF (0 ("gïesedh")) (-1 ("bijjelen")) ;
 # "govledh" IV og TV
 REMOVE:govledhIV  IV IF (0 ("govledh") + Imprt) ;
 REMOVE:govledhIV IV IF (0 ("govledh") LINK *-1C Acc OR ("sïjhtedh") BARRIER S-BOUNDARY OR V - AUX) ;
+REMOVE:govledhIV IV IF (0 ("govledh") LINK *1C Acc) ;
 	#$ Sijhti aaj bieljide dompesjidh juktie idtji maam vielie dan bijre sijhth govledh.
 
 
@@ -2966,7 +2980,8 @@ SELECT:LEXbæhta ("bæhta") IF (0 ("bihtie") LINK *1 N + Ela) ;
 
 
 SELECT:LEXgïele1 ("gïele") IF (0 ("gielie")) (*0 JIEHTEDH BARRIER SV-BOUNDARY) ;
-SELECT:LEXgïele2 ("gïele") IF (0 ("gielie")) (-1 ("ålkoelaante") + Gen) ;
+SELECT:LEXgïele2 ("gïele") IF (0 ("gielie")) (-1 ("ålkoelaante") + Gen OR ("saemien")) ;
+SELECT:LEXsaemien ("saemien") IF (0 ("saemie")) ;
 
 SELECT:LEXjïelege ("jïelege") IF (0 ("jïele")) ; # hva er jielege ?
 
