@@ -867,7 +867,8 @@ SELECT:Arab Arab  ; # In Apertium we get analysis both with and without the tag.
 
 #!! ### Numerals in QPs
 
-REMOVE:gellieNum Pron IF (0 ("gellie"))(*1 N BARRIER NOT-A) ;
+REMOVE:gellieNum Pron IF (0 ("gellie"))(*1 N + Pl BARRIER NOT-A) ;
+SELECT:gellieNum N + Pl IF (-1 ("gellie")) ;
 
 
 REMOVE:R_Num Num (0 Neg);
