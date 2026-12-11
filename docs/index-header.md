@@ -15,7 +15,7 @@ It is in use in a wide range of applications.
 
 
 
-## How to use the analysers - no er det nesten bra
+## How to use the analysers
 
 -   **First aid:** In the terminal: analyse words by writing `husma`, generate with `hdsma`
 -   [How to use the morphological parsers](/tools/docu-sme-manual.html)
