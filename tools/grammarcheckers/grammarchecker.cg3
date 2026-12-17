@@ -1322,23 +1322,28 @@ ADDRELATION ($2 RIGHT) (N &msyn-subj_verb-sg3-pl3) TO (*1 (V &msyn-subj_verb-sg3
 	# Idiomatic saemien soptsestimmie > saemiestidh
 	# ---------------------------------------------
 	
-ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("soptsestidh") IF (*-1 ("saemien" A Attr) OR ("saemie" N Sg Gen) BARRIER (*) - Adv - (N Ine) - ("gïele" N Pl) - (Pron Recipr)) ;
+ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("soptsestidh") IF (*-1 ("saemien" A Attr) OR ("saemie" N Sg Gen) BARRIER (*) - Adv - (N Ine) - ("gïele" N Pl) - (Pron Recipr)) (NEGATE -2 (N Ine)) ;
 ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("soptsestidh") IF (-1 ("gïele" N Ine)) (-2 ("saemien" A Attr) OR ("saemie" N Sg Gen)) ;
 ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("soptsestidh") IF (-1 ("gïele" N Acc)) (-2 ("saemien" A Attr) OR ("saemie" N Sg Gen)) ;
 ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("soptsestidh") IF (-1 ("gïele" N Acc)) (-2 ("saemien" A Attr) OR ("saemie" N Sg Gen)) (-3 ("<altese>"r)) ;
+ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("soptsestidh" V PrfPrc) IF (-1 ("jallh" CC)) (-2 ("soptsestidh" V Inf &lex-saemiestidh)) ;
 	## Fjellström lij gïelem dotkedh jïh aaj man vihkeles daejtie baakoe, baakojde lea saemien soptsestimmie gïelese.
     ## Tjoerh jïjtje saemien gåetesne soptsestidh jallh soptsestamme, jallh guhte dov eejtegistie gåetesne saemien soptseste jalh soptsestamme, jallh guhte dov aahkijste jallh aajijste gåetesne saemien soptseste jallh soptsestamme.
 
-ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("saemien" A Attr) OR ("saemie" N Sg Gen) IF  (*1 (&lex-saemiestidh) BARRIER (*) - Adv - (N Ine) - ("gïele" N Pl) - (Pron Recipr)) ;
+ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("saemien" A Attr) OR ("saemie" N Sg Gen) IF  (*1 (&lex-saemiestidh) BARRIER (*) - Adv - (N Ine) - ("gïele" N Pl) - (Pron Recipr)) (NEGATE -1 (N Ine)) ;
 ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("saemien" A Attr) OR ("saemie" N Sg Gen) IF (1 ("gïele" N Ine)) (2 ("soptsestidh" &lex-saemiestidh)) ;
 ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("saemien" A Attr) OR ("saemie" N Sg Gen) IF (1 ("gïele" N Acc)) (2 ("soptsestidh" &lex-saemiestidh)) ;
 ADD:xlex-saemiestidh (&lex-saemiestidh) TARGET ("saemien" A Attr) IF (-1 ("<altese>"r)) (1 ("gïele" N Acc)) (2 ("soptsestidh" &lex-saemiestidh)) ;
 
-COPY:lex-saemiestidh ("saemiestidh" IV SUGGEST) EXCEPT ("soptsestidh" TV) AFTER V TARGET ("soptsestidh" V &lex-saemiestidh) ;
+COPY:lex-saemiestidh ("saemiestidh" IV SUGGEST) EXCEPT ("soptsestidh" TV) AFTER V TARGET ("soptsestidh" V &lex-saemiestidh) IF (NOT 0 PrfPrc) ;
 
 COPY:lex-saemiestidh ("saemiestidh" IV SUGGEST) EXCEPT ("soptsestidh" TV) AFTER Ex/V TARGET ("soptsestidh" Ex/V &lex-saemiestidh) ;
 
+COPY:lex-saemiestidh ("saemiestidh" IV SUGGEST) EXCEPT ("soptsestidh" TV) AFTER V TARGET ("soptsestidh" V PrfPrc &lex-saemiestidh) ;
+SUBSTITUTE:lex-saemiestidh (&lex-saemiestidh) (co&lex-saemiestidh) TARGET (V PrfPrc SUGGEST) ;
+
 ADDRELATION (DELETE) ("soptsestidh" &lex-saemiestidh) TO (*-1 &lex-saemiestidh BARRIER (*) - Adv - (N Ine) - ("gïele" N) - (Pron Recipr)) ;
+ADDRELATION (RIGHT) ("soptsestidh" V Inf &lex-saemiestidh) TO (2 (co&lex-saemiestidh)) ;
 
 ADDRELATION (DELETE) ("soptsestidh" &lex-saemiestidh) TO (-1 ("gïele" N)) ;
 
