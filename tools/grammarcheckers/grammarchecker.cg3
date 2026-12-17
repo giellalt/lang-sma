@@ -87,6 +87,7 @@ SETS
 #!! ### Beginning and end of sentence
 LIST BOS = (>>>) (<s>) ;  #!! BOS
 LIST EOS = (<<<) (</s>) ; #!! EOS
+LIST <firstWordOfParagraph> = <firstWordOfParagraph> ;
 
 # We define end of clause and beginning of clause in a way so that the file
 # may be read both by the CG-2 and the vislcg formalisms.
@@ -1365,11 +1366,14 @@ COPY:msyn-adj-attr-predpl (A Pl Nom SUGGEST) EXCEPT (A Attr &msyn-adj-attr-predp
 	# attr--> pred 
 	
 LIST ATTR-PRED-A = (".*sisse"r) (".*ladtje"r) ;
+SET PRED-ATTR-FWD-BARRIER-CORE = (*) - (A Attr) - (A <AttrPred>) - PrfPrc - ("(") - (\?) ;
+SET PRED-ATTR-FWD-BARRIER = <firstWordOfParagraph> OR PRED-ATTR-FWD-BARRIER-CORE ;
+SET PRED-ATTR-FWD-NOUN = N - <firstWordOfParagraph> ;
 
 ADD:msyn-adj-attr-pred (&msyn-adj-attr-pred) TARGET (A Attr) IF
 	(*-1 Nom OR COPULAS OR (V Neg) BARRIER NOT-ADV-PCLE - REALCOPULAS - Ela)
 	(NEGATE 0 <AttrPred> OR A + Sg + Nom OR A-ATTR-ONLY OR Arab OR (N Sg Gen) OR (&msyn-adj-attr-predpl) OR Err/Lex)
-	(NEGATE *1 N BARRIER (*) - (A Attr) - (A <AttrPred>) - PrfPrc - ("(") - (\?))
+	(NEGATE *1 PRED-ATTR-FWD-NOUN BARRIER PRED-ATTR-FWD-BARRIER)
 	(NEGATE 1 COMMA LINK 1 (Prop N))(NEGATE 1 CC OR COMMA LINK 1 (A Attr) OR PrfPrc LINK *1 N)(NEGATE 1 CC LINK 1C Adv)(NEGATE 1 Num OR (?)) ;
 
 	## Man stoere brööke-biehkie haemeste viskes?
@@ -1381,7 +1385,7 @@ ADD:msyn-adj-attr-pred (&msyn-adj-attr-pred) TARGET (A Attr) IF
 
 ADD:msyn-adj-attr-pred (&msyn-adj-attr-pred) TARGET (A Attr) IF
 	(NEGATE 0 <AttrPred> OR A + Sg + Nom OR A-ATTR-ONLY OR Arab OR (N Sg Gen))
-	(1 EOS)
+	(1 EOS OR <firstWordOfParagraph>)
 	(*-1 (Neg Ind) OR REALCOPULAS BARRIER NOT-ADV-PCLE)
 	(NEGATE 1 CC LINK 1 (A Attr) OR PrfPrc LINK *1 N);
 
@@ -1460,9 +1464,9 @@ COPY:msyn-adj-attr-ine (A Sg Ine SUGGEST) EXCEPT (A Attr &msyn-adj-attr-ine) AFT
 
     # Attr --> Adv 
 
-ADD:msyn-adj-attr-adv (&msyn-adj-attr-adv) TARGET (A Attr) - Der/Comp IF (1 (Ind Prs Sg3) - COPULAS LINK NOT 0 N - Err/Orth OR Ord)(NEGATE 0 Adv OR Ord) ; 
+ADD:msyn-adj-attr-adv (&msyn-adj-attr-adv) TARGET (A Attr) - Der/Comp IF (1 (Ind Prs Sg3) - COPULAS LINK NOT 0 N - Err/Orth OR Ord)(NEGATE 0 Adv OR Ord)(NEGATE 1 <firstWordOfParagraph>) ;
 
-ADD:msyn-adj-attr-adv (&msyn-adj-attr-adv) TARGET (A Attr) IF (1 CC LINK 1C Adv)(NEGATE 0 Adv OR Ord) ; 
+ADD:msyn-adj-attr-adv (&msyn-adj-attr-adv) TARGET (A Attr) IF (1 CC LINK 1C Adv)(NEGATE 0 Adv OR Ord)(NEGATE 1 <firstWordOfParagraph>) ;
 
 COPY:msyn-adj-attr-adv (Ex/A Ex/Attr Der/laakan Adv SUGGEST) EXCEPT (A Attr &msyn-adj-attr-adv) TARGET (&msyn-adj-attr-adv) ;  
      ## Viskes jïh rööpses klaerieh jijhtieh jïh laante dan tjaebpies vååjnoe
@@ -1556,6 +1560,7 @@ COPY:msyn-po-acc-gen (Gen SUGGEST) EXCEPT (Acc &msyn-po-acc-gen) AFTER NUMBER O
 LIST GEN-TIME-N = (".*biejjie"r) ("jïjje") ("tæjmoe") ("dygne") ("aske") ("jaepie") ("munuhte") ("sekunde") ("tsïengele") ("garres-tsïengele") ("voerhtje") ("suehpede") ("njoktje") ("goevte")("ruffie") ("snjaltje") ("mïetske") ("skïerede") ("gaagkes-aske") ("golke") ("rahka") ("rïhkede") ("måanta")  ("dæjsta") ("gaskevåhkoe") ("duarsta") ("bearjadahke") ("lavvardahke") ("aejlege") ; 
 
 ADD:msyn-biejjesne-biejjien (&msyn-biejjesne-biejjien) TARGET (N Sg Ine) IF (0 GEN-TIME-N) (-1 (Pron Gen) OR (A Ord Attr) OR (Pron Refl) OR BOS) ; 
+ADD:msyn-biejjesne-biejjien (&msyn-biejjesne-biejjien) TARGET (N Sg Ine) IF (0 GEN-TIME-N) (0 <firstWordOfParagraph>) ;
 
 ADD:msyn-biejjesne-biejjien (&msyn-biejjesne-biejjien) TARGET (N Sg Ine) IF (0 GEN-TIME-N) (-1 (N Nom) + Sem/Time LINK -1 Num) ;
 	## baalhkadasseme (jeenjemes golme biejjieh, jeenjemes gaektsie tæjmoeh {biejjesne}£{biejjien}, jeenjemes 228 kr / tæjmoe)
